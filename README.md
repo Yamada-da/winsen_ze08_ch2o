@@ -1,4 +1,4 @@
-# ZE08-CH2O driver rewrite
+# ZE08-CH2O external component rewrite
 
 Fixes sporadic `Bad response header from ZE08` / `Timeout waiting for ZE08 response` warnings and removes main-loop blocking.
 
