@@ -1,3 +1,17 @@
+# ZE08-CH2O driver rewrite
+
+Fixes sporadic `Bad response header from ZE08` / `Timeout waiting for ZE08 response` warnings and removes main-loop blocking.
+
+- **Non-blocking**: `update()` now only sends the query; frames are parsed by a state machine in `loop()`. The old busy-wait could block the main loop for up to 1s.
+- **Frame sync + checksum**: bytes are scanned for the `FF 86` header and data is published only after the checksum passes; misalignment caused by noise or partial frames recovers automatically.
+- **Timeout self-healing**: after 3 consecutive timeouts the Q&A-mode command is re-sent, covering modules that stayed in active-upload mode due to power-up timing. Unsolicited active-mode frames are accepted as valid data, so readings never stop.
+- **User config**: removed the hard-coded 5 s interval in `setup()`; `update_interval` in YAML now takes effect.
+- **Component status**: timeouts / recovery set and clear the component warning, visible in Home Assistant.
+
+Python files and YAML usage are unchanged — just replace the `components/ze08_ch2o/` folder.
+
+---------------------------
+## Original README
 # Support for Winsen ZE08-CH2O in ESPHome
 
 This is a simple external component (as required by ESPHome 2025.2 and later) enabling use of Winsen ZE08-CH2O in ESPHome / Home Assistant.
